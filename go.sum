@@ -89,8 +89,8 @@ github.com/prometheus/procfs v0.22.0 h1:6q9+/JL9IKAPbCmBrv9n5O5Ty3NKnciV5X7YGw0o
 github.com/prometheus/procfs v0.22.0/go.mod h1:CvmFr/GVhIjIvWJZW3tgkODBQMRIf0EyWMQLHCHab58=
 github.com/rogpeppe/go-internal v1.14.1 h1:UQB4HGPB6osV0SQTLymcB4TgvyWu6ZyliaW0tI/otEQ=
 github.com/rogpeppe/go-internal v1.14.1/go.mod h1:MaRKkUm5W0goXpeCfT7UZI6fk/L7L7so1lCWt35ZSgc=
-github.com/spf13/afero v1.15.1-0.20260507182200-993a85a53c41 h1:n/UTSIuOAP52dx3VWt/iFMiZ7ESPBfhYh47BS2Q2v0w=
-github.com/spf13/afero v1.15.1-0.20260507182200-993a85a53c41/go.mod h1:zj8cgq5b0sPCgFtOdhkV3KxWSHMBEzIifjM+4HqmEag=
+github.com/spf13/afero v1.16.0 h1:kZ9/AN8TpbfSHIOFPCqOEO8i9n8uj8zTTs5NJjr3xoA=
+github.com/spf13/afero v1.16.0/go.mod h1:0S9JUKNk8IUgcjRxCWaBZ//MdQXBtIrpRlWFRhSM0/o=
 github.com/stretchr/objx v0.5.3 h1:jmXUvGomnU1o3W/V5h2VEradbpJDwGrzugQQvL0POH4=
 github.com/stretchr/objx v0.5.3/go.mod h1:rDQraq+vQZU7Fde9LOZLr8Tax6zZvy4kuNKF+QYS+U0=
 github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
