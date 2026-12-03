@@ -16,7 +16,7 @@ require (
 	github.com/moby/term v0.5.2
 	github.com/oklog/ulid/v2 v2.1.2
 	github.com/prometheus/client_golang v1.25.0
-	github.com/spf13/afero v1.15.1-0.20260507182200-993a85a53c41
+	github.com/spf13/afero v1.16.0
 	github.com/stretchr/testify v1.12.1
 	github.com/urfave/cli/v3 v3.14.0
 	github.com/yuin/goldmark v1.8.7
