@@ -225,6 +225,16 @@ func TestBuildServiceOptions(t *testing.T) { //nolint: funlen
 			wantErr: true,
 		},
 		{
+			name: "S3 reference store",
+			cfg: &config{
+				maxJobSize: "50MB",
+				storageDSN: "s3://assets/texd?region=garage&endpoint=http://127.0.0.1:3900",
+			},
+			check: func(t *testing.T, opts service.Options) {
+				assert.NotNil(t, opts.RefStore)
+			},
+		},
+		{
 			name: "invalid storage DSN",
 			cfg: &config{
 				addr:           ":2201",
