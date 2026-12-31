@@ -51,7 +51,7 @@ jobs:
         run: make docs
 
       - name: Run linter
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
         with:
           version: latest
           skip-cache: true
