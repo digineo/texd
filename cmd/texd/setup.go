@@ -8,6 +8,7 @@ import (
 	_ "github.com/digineo/texd/refstore/dir"
 	_ "github.com/digineo/texd/refstore/memcached"
 	"github.com/digineo/texd/refstore/nop"
+	_ "github.com/digineo/texd/refstore/s3"
 	"github.com/digineo/texd/service"
 	"github.com/digineo/texd/tex"
 	"github.com/digineo/xlog"

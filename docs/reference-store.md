@@ -105,15 +105,41 @@ configured with a DSN (*data source name*, a URL). Currently there are only a ha
    no-op store (i.e. attempts to store reference file into is, or load files from it fail silently).
    This adapter is used as fallback if you don't configure any other adapter.
 
+4. The `s3://` adapter ([docs][docs-s3]) shares references across texd instances
+   using Amazon S3 or an S3-compatible object store.
+
 [docs-dir]: https://pkg.go.dev/github.com/digineo/texd/refstore/dir
 [afero]: https://github.com/spf13/afero
 [docs-memcached]: https://pkg.go.dev/github.com/digineo/texd/refstore/memcached
 [memcached]: https://memcached.org/
 [docs-nop]: https://pkg.go.dev/github.com/digineo/texd/refstore/nop
+[docs-s3]: https://pkg.go.dev/github.com/digineo/texd/refstore/s3
 
-It is not unfeasible to imagine further adapters being available in the future, such as additional
-key/value stores (`redis://`), object storages (`s3://`, `minio://`), or even RDBMS (`postgresql://`,
-`mariadb://`).
+### Shared S3 storage
+
+Create a private bucket and configure every instance with the same bucket, prefix and region.
+For example, to store references in the `assets` bucket under `team/fonts/`:
+
+```console
+$ texd --reference-store='s3://assets/team/fonts?region=eu-west-1'
+```
+
+The prefix defaults to `texd/`. Each object key ends in the URL-safe reference hash
+without the `sha256:` marker. The AWS SDK reads the region from its configuration
+unless `region` is set in the DSN, falling back to `us-east-1`.
+
+For an S3-compatible server, specify its HTTP or HTTPS `endpoint` and signing region.
+Custom endpoints use path-style requests. For example, with a local Garage server:
+
+```console
+$ texd --reference-store='s3://assets?region=garage&endpoint=http://127.0.0.1:3900'
+```
+
+Use the [AWS SDK credential chain](https://docs.aws.amazon.com/sdk-for-go/v2/developer-guide/configure-gosdk.html)
+(e.g. `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`). Keep credentials out of the DSN.
+Grant read and write access to the prefix. On Amazon S3, the `s3:ListBucket` permission
+also lets S3 report missing objects as 404 instead of 403. texd treats access errors
+as failures and only asks clients to resubmit references for missing keys.
 
 ## Data retention
 
@@ -146,5 +172,8 @@ Notes:
 - Total file size is measured in bytes, common suffixes (100KB, 2MiB, 1.3GB) work as expected.
 - To disable either limit, set the value to 0 (e.g. `--rp-access-items=0`).
 - It is an error to disable both limits (in this case just use `--retention-policy=keep`).
-- Currently, only the `dir://` (and `memory://`) adapter support a retention policy; the
-  `memcached://` adapter delegates this responsibility to the Memcached server.
+- The `dir://` and `memory://` adapters support local retention policies.
+  The `memcached://` adapter delegates retention to the Memcached server.
+- For `s3://`, leave the policy at `keep` and configure expiration with a bucket lifecycle
+  rule for the chosen prefix. A single instance cannot track access across all instances,
+  so texd rejects `purge-on-start` and `access` for shared storage. It never deletes objects.
